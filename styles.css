@@ -56,16 +56,16 @@ footer{display:flex;justify-content:space-between;padding:26px 7vw;background:#0
 @media(max-width:640px){.catalog-grid,.mini-projects{grid-template-columns:1fr}.catalog-card{min-height:310px}.project-copy{padding:30px}.project-visual strong{font-size:38px}.project-stats{flex-wrap:wrap}.hero{padding-left:6vw;padding-right:6vw}}
 
 /* ===== Corrección imágenes y dashboards ===== */
-.c1:before{background-image:linear-gradient(to top,rgba(3,5,8,.20),rgba(3,5,8,.02)),url('assets/casa-urbana.svg')}
-.c2:before{background-image:linear-gradient(to top,rgba(3,5,8,.20),rgba(3,5,8,.02)),url('assets/casa-premium.svg')}
-.c3:before{background-image:linear-gradient(to top,rgba(3,5,8,.20),rgba(3,5,8,.02)),url('assets/local-comercial.svg')}
-.c4:before{background-image:linear-gradient(to top,rgba(3,5,8,.20),rgba(3,5,8,.02)),url('assets/bodega.svg')}
-.c5:before{background-image:linear-gradient(to top,rgba(3,5,8,.20),rgba(3,5,8,.02)),url('assets/oficinas.svg')}
-.c6:before{background-image:linear-gradient(to top,rgba(3,5,8,.20),rgba(3,5,8,.02)),url('assets/condominio.svg')}
-.pv1{background-image:linear-gradient(180deg,rgba(6,8,12,.08),rgba(6,8,12,.68)),url('assets/residencia.svg');background-size:cover;background-position:center}
-.mv1{background-image:url('assets/centro-comercial.svg');background-size:cover;background-position:center}
-.mv2{background-image:url('assets/oficinas-c360.svg');background-size:cover;background-position:center}
-.mv3{background-image:url('assets/vivienda-compacta.svg');background-size:cover;background-position:center}
+.c1:before{background-image:linear-gradient(to top,rgba(3,5,8,.20),rgba(3,5,8,.02)),none}
+.c2:before{background-image:linear-gradient(to top,rgba(3,5,8,.20),rgba(3,5,8,.02)),none}
+.c3:before{background-image:linear-gradient(to top,rgba(3,5,8,.20),rgba(3,5,8,.02)),none}
+.c4:before{background-image:linear-gradient(to top,rgba(3,5,8,.20),rgba(3,5,8,.02)),none}
+.c5:before{background-image:linear-gradient(to top,rgba(3,5,8,.20),rgba(3,5,8,.02)),none}
+.c6:before{background-image:linear-gradient(to top,rgba(3,5,8,.20),rgba(3,5,8,.02)),none}
+.pv1{background-image:linear-gradient(180deg,rgba(6,8,12,.08),rgba(6,8,12,.68)),none;background-size:cover;background-position:center}
+.mv1{background-image:none;background-size:cover;background-position:center}
+.mv2{background-image:none;background-size:cover;background-position:center}
+.mv3{background-image:none;background-size:cover;background-position:center}
 
 /* Chart.js necesita una altura real; evita que el canvas crezca indefinidamente */
 .dash-grid{align-items:start}

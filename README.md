@@ -1,18 +1,18 @@
-# Constructiva 360 · Visual Ready
+# Constructiva 360 - Entrega académica
 
-Versión lista para actualizar en GitHub/Render con:
+Esta versión utiliza exclusivamente las fotografías suministradas por el estudiante. No incorpora imágenes generadas por IA.
 
-- Imágenes realistas para los 3 sistemas constructivos.
-- Catálogo con imágenes arquitectónicas premium.
-- Proyecto destacado y mini proyectos con imágenes reales.
-- Dashboard corregido para que los gráficos no se deformen.
-- Diseño coherente con la línea visual negro + naranja de las historias.
+## Contenido
+- Comparación de Sistema Tradicional, Acero + Gypsum y Prefabricado.
+- Simulador académico de costo, plazo y horas-hombre.
+- Dashboard y recomendador.
+- Catálogo/proyectos ilustrados únicamente con las fotografías aportadas.
 
 ## Publicación en Render
-1. Sustituir los archivos actuales por los de esta carpeta.
-2. Subir a GitHub.
-3. En Render: redeploy del Static Site.
-4. Publish Directory: `.`
+1. Suba esta carpeta al repositorio.
+2. Static Site.
+3. Publish Directory: `.`
+4. No requiere build command.
 
-## Importante
-Las imágenes se encuentran dentro de `assets/` y ya están conectadas en `styles.css`.
+## Nota académica
+Los costos, duraciones y horas-hombre son valores comparativos del modelo académico del sitio; no constituyen un presupuesto contractual.

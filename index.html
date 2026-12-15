@@ -1,268 +1,429 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Constructiva 360 - Comparador profesional de sistemas constructivos: tradicional, acero + gypsum y prefabricado."/>
-  <title>Constructiva 360 | Sistema Óptimo</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="stylesheet" href="styles.css"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOXSPACE anteproyecto</title>
+<meta name="claude:search" content="Sitio de presentación del anteproyecto BOXSPACE, un centro de minibodegas, ofibodegas, custodia documental y servicios empresariales. Se recorre por secciones con un cronómetro de 30 minutos, láminas del diseño, fotos del lote y tableros de inversión, financiamiento, operación, VAN, TIR y ROI. Parecido a una presentación de proyecto en una sola página.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d2440;--bg2:#12304f;--card:#173a5e;--ink:#f3f6fa;--mut:#b6c4d6;--or:#f39a2b;--sky:#8fd3ff;--line:#2a4d73;--pap:#ffffff;--pink:#ff6b8a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:800}
+h2{font-size:clamp(30px,4vw,46px)}h3{font-size:20px;font-weight:600}
+p{max-width:68ch;margin:.3em 0 .9em;color:var(--mut)}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.k{font-size:15px;color:var(--sky);margin-bottom:6px}
+.k b{color:var(--or)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.card{background:var(--card);border-radius:14px;padding:20px}
+.big{font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1;color:var(--ink)}
+.big.o{color:var(--or)}
+.lbl{font-size:14px;color:var(--mut);margin-top:6px}
+.ch{position:relative;height:300px}
+.src{font-size:13px;color:var(--mut);margin-top:10px}
+figure{margin:0}figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+.ph{border-radius:12px;overflow:hidden;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.sel td{color:var(--or);font-weight:600}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="topbar">
-  <div class="brand">
-    <div class="brand-mark">C360</div>
-    <div>
-      <strong>Constructiva 360</strong>
-      <span>Consultoría & Selección de Sistemas</span>
-    </div>
-  </div>
-  <nav>
-    <a href="#sistemas">Sistemas</a>
-    <a href="#simulador">Simulador</a>
-    <a href="#catalogo">Catálogo</a>
-    <a href="#proyectos">Proyectos</a>
-    <a href="#dashboard">Dashboard</a>
-    <a href="#recomendador">Recomendador</a>
-  </nav>
+
+<style>
+#bar{position:sticky;top:0;z-index:20;background:#0a1d34ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+#bar .in{display:flex;gap:14px;align-items:center;padding:8px max(2vw,12px)}
+.logo{font-weight:800;letter-spacing:.02em;white-space:nowrap}.logo span{color:var(--or)}
+#nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:thin}
+#nav a{flex:none;color:var(--mut);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+#nav a small{color:var(--sky);margin-left:4px}
+#nav a.on{background:var(--card);color:var(--ink)}
+#tm{display:flex;align-items:center;gap:6px;white-space:nowrap}
+#clk{font-variant-numeric:tabular-nums;font-weight:800;font-size:18px;min-width:58px;text-align:right}
+#clk.late{color:var(--pink)}
+button{font:inherit;font-size:14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 12px;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+#tip{font-size:13px;color:var(--mut);padding:0 max(2vw,12px) 6px;max-width:1240px;margin:0 auto}
+@media(max-width:700px){#tm .opt{display:none}}
+</style>
+<header id="bar">
+ <div class="in">
+  <div class="logo">BOX<span>SPACE</span></div>
+  <nav id="nav"></nav>
+  <div id="tm"><span id="clk">30:00</span><button id="go">Iniciar</button><button id="rs" class="opt">Reiniciar</button></div>
+ </div>
+ <div id="tip">Guion de 30 min · flechas ← → para pasar de sección</div>
 </header>
 
-<main>
-<section class="hero">
-  <div class="hero-copy">
-    <div class="story-pill"><span></span> Nueva experiencia Constructiva 360</div>
-    <span class="eyebrow">ANÁLISIS TÉCNICO · ECONÓMICO · CONSTRUCTIVO</span>
-    <h1>De una idea a una<br><em>solución construible.</em></h1>
-    <p>Explora catálogos, descubre proyectos y compara sistemas constructivos con una experiencia visual, técnica e interactiva.</p>
-    <div class="hero-actions">
-      <a class="btn primary" href="#simulador">Evaluar mi proyecto</a>
-      <a class="btn ghost" href="#dashboard">Ver comparativa</a>
-    </div>
-    <div class="hero-kpis">
-      <div><b>3</b><span>Sistemas evaluados</span></div>
-      <div><b>12+</b><span>Criterios técnicos</span></div>
-      <div><b>100%</b><span>Comparación interactiva</span></div>
-    </div>
-  </div>
-  <div class="hero-panel">
-    <div class="panel-badge">Caso base · 100 m²</div>
-    <h3>Resumen ejecutivo</h3>
-    <div class="mini-row"><span>Menor costo estimado</span><b>Prefabricado</b></div>
-    <div class="mini-row"><span>Mayor flexibilidad</span><b>Acero + Gypsum</b></div>
-    <div class="mini-row"><span>Mayor robustez percibida</span><b>Tradicional</b></div>
-    <div class="score">
-      <span>Índice general del modelo</span>
-      <strong>4.65 / 5</strong>
-      <small>Prefabricado</small>
-    </div>
-  </div>
-</section>
+<style>
+#inicio{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+#inicio .g2{align-items:center}
+#inicio h1{font-size:clamp(40px,6vw,64px)}
+#inicio h1 span{display:block;font-size:.42em;font-weight:400;color:var(--sky);margin-top:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:22px}
+.kpis .card{padding:14px}
+.docs{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.docs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--or);color:#1b1206;font-weight:600;text-decoration:none}
+.docs a.s{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.docs a:hover{filter:brightness(1.08)}
 
-<section id="sistemas" class="section">
-  <div class="section-head">
-    <span class="eyebrow">PORTAFOLIO CONSTRUCTIVO</span>
-    <h2>Tres soluciones. Tres estrategias.</h2>
-    <p>Cada sistema se analiza bajo el mismo proyecto para evitar comparaciones sesgadas.</p>
-  </div>
-  <div class="system-grid">
-    <article class="system-card image-card">
-      <div class="system-thumb st1"><span class="tag floating">01 · Convencional</span></div>
-      <div class="system-body">
-        <h3>Sistema Tradicional</h3>
-        <p>Concreto reforzado, mampostería y procesos húmedos ejecutados principalmente en sitio.</p>
-        <div class="metric"><span>Costo base</span><b>₡345.000/m²</b></div>
-        <div class="metric"><span>Plazo base</span><b>110 días</b></div>
-        <div class="metric"><span>Horas-hombre</span><b>6.160 HH</b></div>
-        <div class="bar"><i style="width:58%"></i></div>
-        <button class="linkbtn" data-modal="tradicional">Ver análisis completo →</button>
-      </div>
-    </article>
-    <article class="system-card image-card featured">
-      <div class="system-thumb st2"><span class="tag floating">02 · Liviano</span></div>
-      <div class="system-body">
-        <h3>Acero + Gypsum</h3>
-        <p>Estructura metálica combinada con cerramientos livianos, modulares y de rápida ejecución.</p>
-        <div class="metric"><span>Costo base</span><b>₡285.000/m²</b></div>
-        <div class="metric"><span>Plazo base</span><b>75 días</b></div>
-        <div class="metric"><span>Horas-hombre</span><b>3.000 HH</b></div>
-        <div class="bar"><i style="width:83%"></i></div>
-        <button class="linkbtn" data-modal="gypsum">Ver análisis completo →</button>
-      </div>
-    </article>
-    <article class="system-card image-card">
-      <div class="system-thumb st3"><span class="tag floating">03 · Industrializado</span></div>
-      <div class="system-body">
-        <h3>Prefabricado</h3>
-        <p>Elementos producidos bajo condiciones controladas y montados posteriormente en obra.</p>
-        <div class="metric"><span>Costo base</span><b>₡273.000/m²</b></div>
-        <div class="metric"><span>Plazo base</span><b>60 días</b></div>
-        <div class="metric"><span>Horas-hombre</span><b>1.920 HH</b></div>
-        <div class="bar"><i style="width:93%"></i></div>
-        <button class="linkbtn" data-modal="prefabricado">Ver análisis completo →</button>
-      </div>
-    </article>
-  </div>
-</section>
-
-
-<section id="catalogo" class="section catalog-section">
-  <div class="section-head inverse">
-    <span class="eyebrow">CATÁLOGO DE CONSTRUCCIONES</span>
-    <h2>Ideas reales para convertir una necesidad en proyecto.</h2>
-    <p>Explora soluciones por tipo de construcción y compara rápidamente el sistema que mejor puede adaptarse a cada caso.</p>
-  </div>
-  <div class="catalog-grid">
-    <article class="catalog-card c1"><div class="catalog-overlay"><span>VIVIENDA</span><h3>Casa Urbana 120</h3><p>2 habitaciones · 2 baños · 120 m²</p><button class="catalog-btn" data-catalog="Casa Urbana 120">Ver ficha</button></div></article>
-    <article class="catalog-card c2"><div class="catalog-overlay"><span>VIVIENDA</span><h3>Casa Premium 180</h3><p>3 habitaciones · 2.5 baños · 180 m²</p><button class="catalog-btn" data-catalog="Casa Premium 180">Ver ficha</button></div></article>
-    <article class="catalog-card c3"><div class="catalog-overlay"><span>COMERCIAL</span><h3>Local Comercial 250</h3><p>Espacio flexible · 250 m²</p><button class="catalog-btn" data-catalog="Local Comercial 250">Ver ficha</button></div></article>
-    <article class="catalog-card c4"><div class="catalog-overlay"><span>INDUSTRIAL</span><h3>Bodega Modular 400</h3><p>Operación y almacenamiento · 400 m²</p><button class="catalog-btn" data-catalog="Bodega Modular 400">Ver ficha</button></div></article>
-    <article class="catalog-card c5"><div class="catalog-overlay"><span>CORPORATIVO</span><h3>Oficinas Flex 300</h3><p>Planta abierta y modular · 300 m²</p><button class="catalog-btn" data-catalog="Oficinas Flex 300">Ver ficha</button></div></article>
-    <article class="catalog-card c6"><div class="catalog-overlay"><span>RESIDENCIAL</span><h3>Condominio Modular</h3><p>Unidades repetitivas y escalables</p><button class="catalog-btn" data-catalog="Condominio Modular">Ver ficha</button></div></article>
-  </div>
-</section>
-
-<section id="proyectos" class="section projects-section">
-  <div class="section-head">
-    <span class="eyebrow">PROYECTOS 360</span>
-    <h2>Del concepto a una propuesta defendible.</h2>
-    <p>Cada proyecto puede integrar propuesta arquitectónica, sistema constructivo, costo estimado, duración, mano de obra y recomendación técnica.</p>
-  </div>
-  <div class="project-showcase">
-    <article class="project-feature">
-      <div class="project-visual pv1"><span>PROYECTO DESTACADO</span><strong>Residencia C360</strong><small>Prefabricado · 160 m²</small></div>
-      <div class="project-copy"><span class="eyebrow">CASO DEMOSTRATIVO</span><h3>Residencia C360</h3><p>Una propuesta orientada a reducir plazo de obra sin sacrificar una imagen contemporánea. Incluye comparación de sistemas y simulación de costo.</p><div class="project-stats"><div><b>160 m²</b><span>Área</span></div><div><b>≈ 90 días</b><span>Plazo objetivo</span></div><div><b>3 sistemas</b><span>Comparados</span></div></div><a class="btn primary" href="#simulador">Simular proyecto</a></div>
-    </article>
-    <div class="mini-projects">
-      <article><div class="mini-visual mv1"></div><h4>Centro Comercial Modular</h4><p>Solución escalable para crecimiento por etapas.</p></article>
-      <article><div class="mini-visual mv2"></div><h4>Oficinas C360</h4><p>Distribución flexible con sistema liviano.</p></article>
-      <article><div class="mini-visual mv3"></div><h4>Vivienda Compacta</h4><p>Optimización de costo para proyectos de menor escala.</p></article>
-    </div>
-  </div>
-</section>
-
-<section id="simulador" class="section split">
+.kpis .big{font-size:24px;white-space:nowrap}
+</style>
+<section id="inicio" class="band" data-min="2">
+ <div class="in g2">
   <div>
-    <span class="eyebrow">SIMULADOR DE PROYECTO</span>
-    <h2>¿Cuánto cambia la decisión según el tamaño de obra?</h2>
-    <p>Modifica el área y obtén una proyección instantánea de costo, plazo y mano de obra. Los valores corresponden a un modelo académico comparativo.</p>
-    <div class="formbox">
-      <label>Área del proyecto <b id="areaLabel">100 m²</b></label>
-      <input id="area" type="range" min="50" max="500" step="10" value="100"/>
-      <div class="range-labels"><span>50 m²</span><span>500 m²</span></div>
+   <div class="k"><b>2 min</b> · Anteproyecto · Administración de la Construcción · Universidad Central</div>
+   <h1>BOXSPACE<span>Centro de almacenamiento y servicios empresariales en Barreal de Ulloa, Heredia</span></h1>
+   <p>Edificio de dos niveles sobre un lote de 2.000 m² con minibodegas, ofibodegas, custodia documental y servicios de apoyo a empresas. Financiado al 100 % con crédito del BCR y evaluado a 10 años.</p>
+   <div class="kpis">
+    <div class="card"><div class="big">$3,22 M</div><div class="lbl">Préstamo total</div></div>
+    <div class="card"><div class="big o">$204 mil</div><div class="lbl">VAN a 10 años</div></div>
+    <div class="card"><div class="big">10,70 %</div><div class="lbl">TIR a 10 años</div></div>
+    <div class="card"><div class="big">Año 8</div><div class="lbl">Recuperación</div></div>
+   </div>
+   <div class="docs"><a href="docs/BOXSPACE_Anteproyecto.pdf" target="_blank" rel="noopener">Abrir trabajo escrito (PDF)</a><a class="s" href="docs/BOXSPACE_Excel.xlsx" target="_blank" rel="noopener">Descargar libro de cálculo (Excel)</a></div>
+   <p class="src">Elaborado por Emmanuel Cruz Porras · Profesora Arq. Sharon Araya Díaz</p>
+  </div>
+  <figure><div class="ph"><img src="img/axonometrica.jpg" alt="Vista axonométrica del conjunto BOXSPACE con paneles solares en cubierta y parqueos"></div><figcaption>Lámina L-06 · Vista axonométrica del conjunto</figcaption></figure>
+ </div>
+</section>
+
+<section id="concepto" class="band alt" data-min="2">
+ <div class="in">
+  <div class="k">Concepto · <b>2 min</b></div>
+  <h2>Un solo edificio para guardar, custodiar y atender clientes</h2>
+  <p>Pymes, emprendedores y profesionales necesitan guardar mercadería y documentos, preparar pedidos y recibir apoyo administrativo. BOXSPACE reúne esas necesidades en cuatro componentes.</p>
+  <div class="g3" id="srv"></div>
+  <div class="g2" style="margin-top:26px">
+   <figure><div class="ph"><img src="img/pasillo.jpg" alt="Render del pasillo de minibodegas"></div><figcaption>Pasillo de minibodegas (ilustración propia)</figcaption></figure>
+   <figure><div class="ph"><img src="img/archivo.jpg" alt="Render del archivo de custodia documental con estantería"></div><figcaption>Archivo de custodia documental, 6.600 cajas</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section id="mercado" class="band" data-min="3">
+ <div class="in">
+  <div class="k">Estudio de mercado · <b>3 min</b></div>
+  <h2>El 76 % de los encuestados necesita almacenamiento</h2>
+  <p>La encuesta del anteproyecto se aplicó a empresas y personas de la zona. Estos son los resultados que definieron los servicios y el tamaño de los módulos.</p>
+  <div class="g2">
+   <div class="card"><h3>¿Quién respondió?</h3><div class="ch"><canvas id="cPerfil"></canvas></div></div>
+   <div class="card"><h3>¿Qué servicio le interesa?</h3><div class="ch"><canvas id="cServ"></canvas></div></div>
+   <div class="card"><h3>Tamaño de módulo buscado</h3><div class="ch"><canvas id="cTam"></canvas></div></div>
+   <div class="card"><h3>¿Contrataría en 12 meses?</h3><div class="ch"><canvas id="cCont"></canvas></div><p class="src">Sí 35 % · Tal vez 37 % · No 28 %</p></div>
+  </div>
+  <div class="card" style="margin-top:24px"><h3>Factores de decisión</h3><div id="fac"></div><p class="src">Precio, ubicación, logística y seguridad pesan casi lo mismo: el proyecto compite por el conjunto, no solo por tarifa.</p></div>
+ </div>
+</section>
+
+<style>
+.rows .r{display:grid;grid-template-columns:minmax(110px,180px) 1fr 56px;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.rows .t{height:22px;background:#0a1d34;border-radius:6px;overflow:hidden}
+.rows .f{height:100%;background:var(--sky);border-radius:6px}
+.rows .r.sel .f{background:var(--or)}.rows .r.sel{font-weight:600}
+.rows .v{text-align:right;font-variant-numeric:tabular-nums}
+.ph4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:20px}
+</style>
+<section id="terreno" class="band alt" data-min="3">
+ <div class="in">
+  <div class="k">Terreno · <b>3 min</b></div>
+  <h2>Barreal de Ulloa ganó la matriz con 75 puntos</h2>
+  <div class="g2">
+   <div>
+    <p>Se compararon cinco lotes con siete criterios: acceso de vehículos y cercanía a clientes (20 % cada uno), costo y aptitud constructiva (15 %), diferenciación comercial, riesgos y expansión (10 %). El lote está sobre la Ruta 106, con salida rápida a la Autopista General Cañas, en un corredor de bodegas y ofibodegas.</p>
+    <div class="card rows" id="mat"></div>
+    <div class="card" style="margin-top:18px">
+     <table><tbody>
+      <tr><td>Finca</td><td class="n">4-147261-000</td></tr>
+      <tr><td>Plano catastrado</td><td class="n">H-0230938-1995</td></tr>
+      <tr><td>Área</td><td class="n">2.000 m²</td></tr>
+      <tr><td>Precio</td><td class="n">$650.000 ($325/m²)</td></tr>
+      <tr><td>Gravámenes y anotaciones</td><td class="n">No hay</td></tr>
+     </tbody></table>
+     <p class="src">Consulta en el Registro Nacional y el SIRI, incluidas en el anteproyecto.</p>
     </div>
+   </div>
+   <figure><div class="ph"><img src="img/lote-aereo.jpg" alt="Vista aérea del lote de 2.000 m² marcado en amarillo"></div><figcaption>Ubicación del lote, 2.000 m²</figcaption></figure>
   </div>
-  <div class="results-grid">
-    <div class="result-card" data-system="trad">
-      <span>Tradicional</span>
-      <strong id="costTrad">₡34,50 M</strong>
-      <small id="daysTrad">110 días · 6.160 HH</small>
+  <div class="ph4">
+   <figure><div class="ph"><img src="img/lote-campo.jpg" alt="Foto del lote con zacate y edificios al fondo"></div><figcaption>Interior del lote</figcaption></figure>
+   <figure><div class="ph"><img src="img/lote-via.jpg" alt="Foto del frente del lote sobre la Ruta 106"></div><figcaption>Frente a la Ruta 106</figcaption></figure>
+   <figure><div class="ph"><img src="img/lote-cerca.jpg" alt="Foto de la malla del lote"></div><figcaption>Lindero con malla</figcaption></figure>
+   <figure><div class="ph"><img src="img/lote-siri.jpg" alt="Captura del SIRI con la finca resaltada"></div><figcaption>Finca en el SIRI</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<style>
+#gal{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:18px;align-items:start}
+#gal .ph{cursor:zoom-in}
+#th{display:grid;gap:8px}
+#th button{display:flex;justify-content:space-between;text-align:left;min-height:44px}
+#th button.on{border-color:var(--or);color:var(--or)}
+@media(max-width:800px){#gal{grid-template-columns:1fr}#th{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
+#zoom{position:fixed;inset:0;background:#000d;display:none;z-index:50;padding:3vw;cursor:zoom-out}
+#zoom img{max-height:94vh;margin:auto;background:#fff;border-radius:8px}
+#zoom.on{display:flex}
+</style>
+<section id="diseno" class="band" data-min="5">
+ <div class="in">
+  <div class="k">Diseño · <b>5 min</b></div>
+  <h2>92 módulos en dos niveles y 970 m² alquilables</h2>
+  <div class="g3" id="areas" style="margin-bottom:24px"></div>
+  <div id="gal">
+   <figure><div class="ph" id="lam"><img id="lamI" src="img/L01.jpg" alt=""></div><figcaption id="lamC"></figcaption></figure>
+   <div id="th"></div>
+  </div>
+  <p class="src">Toque la lámina para verla en grande.</p>
+  <div class="g3" style="margin-top:18px">
+   <div class="card"><div class="big">60 kWp</div><div class="lbl">Sistema fotovoltaico en cubierta, cubre el 56 % del consumo</div></div>
+   <div class="card"><div class="big">14</div><div class="lbl">Parqueos, 2 accesibles según la Ley 7600, Ley de Igualdad de Oportunidades para las Personas con Discapacidad</div></div>
+   <div class="card"><div class="big">$864/m²</div><div class="lbl">Costo de obra, $1.728.241 en total</div></div>
+  </div>
+ </div>
+</section>
+<div id="zoom"><img id="zoomI" src="" alt="Lámina ampliada"></div>
+
+<style>
+.gantt{font-size:14px}
+.gantt .r{display:grid;grid-template-columns:minmax(150px,260px) 1fr;gap:10px;align-items:center;margin:6px 0}
+.gantt .t{position:relative;height:26px;background:#0a1d34;border-radius:6px}
+.gantt .b{position:absolute;top:3px;bottom:3px;border-radius:5px}
+.gantt .ax{position:relative;height:20px;color:var(--mut);font-size:12px}
+.gantt .ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mut);margin-top:12px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.inst{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.inst span{background:var(--card);border-radius:20px;padding:6px 12px;font-size:14px}
+.inst b{color:var(--or)}
+</style>
+<section id="tramites" class="band alt" data-min="3">
+ <div class="in">
+  <div class="k">EDT, trámites y cronograma · <b>3 min</b></div>
+  <h2>De la compra del lote a la apertura en 21 meses</h2>
+  <p>La EDT tiene ocho entregables agrupados en cuatro fases. La obra dura 11 meses y la apertura comercial es el 3 de setiembre de 2028.</p>
+  <div class="card scroll"><div class="gantt" id="gantt" style="min-width:620px"></div><div class="leg" id="leg"></div></div>
+  <h3 style="margin-top:26px">Permisos y entidades</h3>
+  <div class="inst" id="inst"></div>
+ </div>
+</section>
+
+<section id="inversion" class="band" data-min="3">
+ <div class="in">
+  <div class="k">Inversión · <b>3 min</b></div>
+  <h2>La inversión base es $3.008.615 y la construcción representa el 56 %</h2>
+  <div class="g2">
+   <div class="card"><h3>Inversión por entregable de la EDT</h3><div class="rows" id="inv"></div><table style="margin-top:12px"><tbody id="invT"></tbody></table></div>
+   <div class="card"><h3>Presupuesto de obra por partida</h3><div class="ch" style="height:380px"><canvas id="cObra"></canvas></div><p class="src">Total $1.728.241 · estructura de acero e instalaciones suman el 59 %.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="financiamiento" class="band alt" data-min="2">
+ <div class="in">
+  <div class="k">Financiamiento · <b>2 min</b></div>
+  <h2>BCR financia el 100 % a 9,5 % y 15 años</h2>
+  <div class="g2">
+   <div class="card scroll"><table class="stack"><thead><tr><th>Banco</th><th class="n">Tasa</th><th>Condición</th></tr></thead><tbody id="bank"></tbody></table><p class="src">BCR: tasa Prime 7,00 % + 2,5 puntos. BAC tiene tasa menor pero solo financia el 80 %, y el proyecto requiere financiamiento total.</p></div>
+   <div class="g3">
+    <div class="card"><div class="big">$3.219.040</div><div class="lbl">Préstamo: inversión base más $210.425 de intereses durante la construcción</div></div>
+    <div class="card"><div class="big o">$33.614</div><div class="lbl">Cuota mensual ($403.368 al año)</div></div>
+    <div class="card"><div class="big">15 años</div><div class="lbl">Plazo del crédito del BCR. La evaluación de VAN, TIR y ROI se hace a 10 años.</div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="operacion" class="band" data-min="2">
+ <div class="in">
+  <div class="k">Operación · <b>2 min</b></div>
+  <h2>La utilidad de operación cubre la cuota desde el año 2</h2>
+  <p>La ocupación empieza en 65 % y llega a 90 % en el año 4. Tarifas: minibodega $19/m², ofibodega $22/m², custodia $2,75 por caja. Gastos fijos del año 1: $18.590 al mes.</p>
+  <div class="g2">
+   <div class="card"><h3>Ingresos, gastos y cuota, años 1 a 5</h3><div class="ch" style="height:340px"><canvas id="cOp"></canvas></div></div>
+   <div class="card"><h3>Gastos fijos mensuales, año 1</h3><div class="rows" id="gf"></div></div>
+  </div>
+  <p class="src">En el año 1 la cobertura es 0,87: el capital de trabajo de $111.542 cubre la diferencia de $52.999.</p>
+ </div>
+</section>
+
+<style>
+.sl{display:grid;gap:6px;margin:14px 0}
+.sl label{display:flex;justify-content:space-between;font-size:15px}
+.sl output{color:var(--or);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--or);height:32px}
+#res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+</style>
+<section id="evaluacion" class="band alt" data-min="4">
+ <div class="in">
+  <div class="k">Evaluación financiera a 10 años · <b>4 min</b></div>
+  <h2>El proyecto es rentable: VAN positivo y TIR mayor que la tasa del crédito</h2>
+  <div class="g3">
+   <div class="card"><div class="big o">$204.138</div><div class="lbl">VAN a 10 años, descontado a 9,5 % (tasa del crédito)</div></div>
+   <div class="card"><div class="big">10,70 %</div><div class="lbl">TIR a 10 años: la tasa que hace el VAN igual a cero</div></div>
+   <div class="card"><div class="big">92,5 %</div><div class="lbl">ROI a 10 años: ganancia neta sobre la inversión</div></div>
+   <div class="card"><div class="big">Año 8</div><div class="lbl">Recuperación de la inversión (7,2 años)</div></div>
+  </div>
+  <div class="g2" style="margin-top:24px">
+   <div class="card"><h3>Flujo económico y acumulado</h3><div class="ch" style="height:340px"><canvas id="cFl"></canvas></div><p class="src">El año 10 incluye el valor residual de los activos. Año 0: inversión base de $3.008.615.</p></div>
+   <div class="card"><h3>VAN según la tasa de descuento</h3><div class="ch" style="height:340px"><canvas id="cTir"></canvas></div><p class="src">La curva cruza cero en 10,70 %: esa es la TIR.</p></div>
+  </div>
+  <div class="card" style="margin-top:24px">
+   <h3>Análisis de escenarios</h3>
+   <div class="g2">
+    <div>
+     <div class="sl"><label for="sS">Cumplimiento de la meta de servicios profesionales <output id="oS">100 %</output></label><input type="range" id="sS" min="0" max="100" step="5" value="100"></div>
+     <div class="sl"><label for="sT">Tarifa de minibodega por m² <output id="oT">$19</output></label><input type="range" id="sT" min="17" max="21" step="0.5" value="19"></div>
+     <button id="rb">Volver al escenario base</button>
+     <p class="src">Los servicios profesionales (meta $816.000 al año) son la variable más sensible: por debajo de cerca del 90 % de la meta, el VAN se vuelve negativo.</p>
     </div>
-    <div class="result-card" data-system="gyp">
-      <span>Acero + Gypsum</span>
-      <strong id="costGyp">₡28,50 M</strong>
-      <small id="daysGyp">75 días · 3.000 HH</small>
+    <div id="res">
+     <div class="card" style="background:var(--bg2)"><div class="big" id="rV"></div><div class="lbl">VAN a 10 años</div></div>
+     <div class="card" style="background:var(--bg2)"><div class="big" id="rT"></div><div class="lbl">TIR a 10 años</div></div>
     </div>
-    <div class="result-card best" data-system="pref">
-      <span>Prefabricado</span>
-      <strong id="costPref">₡27,30 M</strong>
-      <small id="daysPref">60 días · 1.920 HH</small>
-    </div>
+   </div>
   </div>
+ </div>
 </section>
 
-<section id="dashboard" class="section dark">
-  <div class="section-head">
-    <span class="eyebrow">DASHBOARD EJECUTIVO</span>
-    <h2>La decisión, vista en números.</h2>
-    <p>Comparación visual del caso base de 100 m².</p>
-  </div>
-  <div class="dash-grid">
-    <div class="chart-card"><h3>Costo total estimado</h3><canvas id="costChart"></canvas></div>
-    <div class="chart-card"><h3>Duración del proyecto</h3><canvas id="timeChart"></canvas></div>
-    <div class="chart-card"><h3>Horas-hombre</h3><canvas id="hhChart"></canvas></div>
-    <div class="chart-card"><h3>Perfil técnico comparativo</h3><canvas id="radarChart"></canvas></div>
-  </div>
+<style>
+#cierre{background:var(--or);color:#1b1206}
+#cierre h2{color:#1b1206}#cierre p,#cierre li{color:#2b1d0a;max-width:70ch}
+#cierre li{margin:8px 0;font-size:18px}
+</style>
+<section id="cierre" class="band" data-min="1">
+ <div class="in">
+  <div class="k" style="color:#2b1d0a">Conclusión · <b style="color:#1b1206">1 min</b></div>
+  <h2>BOXSPACE es viable con financiamiento total</h2>
+  <ul>
+   <li>Hay demanda: 76 % necesita almacenamiento y 72 % contrataría o lo consideraría en 12 meses.</li>
+   <li>El lote de Barreal de Ulloa tiene la mejor calificación, sin gravámenes y con acceso a la Ruta 106.</li>
+   <li>Con un préstamo de $3,22 M del BCR, el VAN a 10 años es $204.138 y la TIR, 10,70 %, mayor que el 9,5 % del crédito.</li>
+   <li>La clave es la venta de servicios profesionales: el plan comercial debe asegurar la meta desde el primer año.</li>
+  </ul>
+  <p>Cifras del libro de cálculo BOXSPACE, horizonte de 10 años.</p>
+  <div class="docs"><a style="background:#fff" href="docs/BOXSPACE_Anteproyecto.pdf" target="_blank" rel="noopener">Abrir trabajo escrito (PDF)</a><a class="s" style="background:#1b1206;color:#fff;border:0" href="docs/BOXSPACE_Excel.xlsx" target="_blank" rel="noopener">Descargar libro de cálculo (Excel)</a></div>
+ </div>
 </section>
 
-<section class="section">
-  <div class="section-head">
-    <span class="eyebrow">COSTO DEL TIEMPO</span>
-    <h2>Terminar antes también tiene valor.</h2>
-    <p>Una obra más rápida puede reducir supervisión, administración, alquileres temporales y exposición al riesgo.</p>
-  </div>
-  <div class="savings">
-    <div><span>Acero + Gypsum</span><b>35 días menos</b><small>≈ 31,8% de reducción</small></div>
-    <div><span>Prefabricado</span><b>50 días menos</b><small>≈ 45,5% de reducción</small></div>
-  </div>
-</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const money=v=>'$'+String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const OR='#f39a2b',SKY='#8fd3ff',MUT='#b6c4d6',PINK='#ff6b8a',LINE='#2a4d73',WH='#f3f6fa';
 
-<section id="recomendador" class="section recommender">
-  <div>
-    <span class="eyebrow">SELECTOR INTELIGENTE</span>
-    <h2>¿Cuál sistema se ajusta mejor a tu prioridad?</h2>
-    <p>Selecciona lo que más importa en el proyecto. El modelo recomendará una alternativa y explicará el criterio.</p>
-  </div>
-  <div class="recom-box">
-    <select id="priority">
-      <option value="balance">Mejor equilibrio general</option>
-      <option value="cost">Menor costo</option>
-      <option value="time">Menor plazo</option>
-      <option value="flex">Mayor flexibilidad</option>
-      <option value="durability">Mayor robustez y durabilidad</option>
-      <option value="labor">Menor uso de mano de obra</option>
-    </select>
-    <button id="recommendBtn" class="btn primary">Generar recomendación</button>
-    <div id="recommendation" class="recommendation">
-      <span>Recomendación inicial</span>
-      <h3>Prefabricado</h3>
-      <p>Obtiene el mejor puntaje global del modelo gracias a su combinación de costo, plazo y productividad.</p>
-    </div>
-  </div>
-</section>
+/* servicios */
+const srv=[['Minibodegas y ofibodegas','92 módulos de 4, 9 y 20 m² con puerta enrollable y acceso controlado; 6 de 20 m² son ofibodegas.','$19/m² · ofibodega $22/m²'],['Custodia documental','Archivo de 180 m² por nivel con control de humedad, cajas con código QR y consulta en ventanilla.','$2,75 por caja'],['Logística y exhibición','Área de carga y clasificación, preparación de pedidos y vitrina para que las pymes muestren productos.','Servicio adicional'],['Servicios empresariales y tecnológicos','Capacitación, digitalización de documentos, sistemas de gestión y soporte a clientes.','Meta $816.000 al año']];
+$('srv').innerHTML=srv.map(s=>`<div class="card"><h3>${s[0]}</h3><p>${s[1]}</p><div class="big o" style="font-size:24px">${s[2]}</div></div>`).join('');
 
-<section class="section case-study">
-  <div>
-    <span class="eyebrow">CASO DE ESTUDIO · 100 m²</span>
-    <h2>Comparación final</h2>
-  </div>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Indicador</th><th>Tradicional</th><th>Acero + Gypsum</th><th>Prefabricado</th></tr></thead>
-      <tbody>
-        <tr><td>Costo</td><td>₡34,50 M</td><td>₡28,50 M</td><td>₡27,30 M</td></tr>
-        <tr><td>Costo/m²</td><td>₡345.000</td><td>₡285.000</td><td>₡273.000</td></tr>
-        <tr><td>Duración</td><td>110 días</td><td>75 días</td><td>60 días</td></tr>
-        <tr><td>Horas-hombre</td><td>6.160</td><td>3.000</td><td>1.920</td></tr>
-        <tr><td>Productividad</td><td>0,016 m²/HH</td><td>0,033 m²/HH</td><td>0,052 m²/HH</td></tr>
-        <tr><td>Flexibilidad</td><td>Alta</td><td>Muy alta</td><td>Media</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+/* barras genéricas */
+const bars=(el,arr,max,fmt,sel)=>{$(el).innerHTML=arr.map(a=>`<div class="r${a[0]===sel?' sel':''}"><span>${a[0]}</span><div class="t"><div class="f" style="width:${a[1]/max*100}%"></div></div><span class="v">${fmt(a[1])}</span></div>`).join('')};
+$('fac').classList.add('rows');
+bars('fac',[['Precio',22],['Ubicación',21],['Logística',21],['Seguridad',20],['Acceso',16]],22,v=>v+' %');
+bars('mat',[['Barreal de Ulloa',75],['San Nicolás',68],['Curridabat',66],['Pavas',61],['La Uruca',59]],75,v=>v,'Barreal de Ulloa');
 
-<section class="cta">
-  <span class="eyebrow">CONCLUSIÓN EJECUTIVA</span>
-  <h2>La mejor solución no es siempre la más barata.<br>Es la que genera mayor valor para el proyecto.</h2>
-  <p>Constructiva 360 transforma criterios técnicos en una decisión clara, medible y defendible.</p>
-  <button class="btn light" onclick="window.print()">Generar informe / imprimir</button>
-</section>
-</main>
+/* áreas */
+const areas=[['970 m²','Área alquilable: minibodegas y ofibodegas'],['360 m²','Custodia documental'],['65 m²','Recepción y atención'],['35 m²','Sala de capacitación'],['55 m²','Zona de carga'],['30 m²','Cuarto de tecnología']];
+$('areas').innerHTML=areas.map(a=>`<div class="card"><div class="big" style="font-size:30px">${a[0]}</div><div class="lbl">${a[1]}</div></div>`).join('');
 
-<footer>
-  <div><strong>Constructiva 360</strong><span>Proyecto académico · Construcción Avanzada</span></div>
-  <div><span>Ingeniería Civil</span><span>2026</span></div>
-</footer>
+/* láminas */
+const lams=[['L01','L-01','Planta de conjunto'],['L02','L-02','Estacionamientos y accesibilidad'],['L03','L-03','Planta arquitectónica, nivel 1'],['L04','L-04','Planta arquitectónica, nivel 2'],['L05','L-05','Cubierta y sistema fotovoltaico'],['L06','L-06','Vista axonométrica'],['L07','L-07','Fachada y corte esquemático']];
+const showL=i=>{const l=lams[i];$('lamI').src='img/'+l[0]+'.jpg';$('lamI').alt=l[1]+' '+l[2];$('lamC').textContent='Lámina '+l[1]+' · '+l[2];document.querySelectorAll('#th button').forEach((b,j)=>b.classList.toggle('on',j===i))};
+$('th').innerHTML=lams.map((l,i)=>`<button data-i="${i}"><span>${l[2]}</span><span>${l[1]}</span></button>`).join('');
+$('th').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showL(+b.dataset.i)});
+showL(0);
+$('lam').addEventListener('click',()=>{$('zoomI').src=$('lamI').src;$('zoom').classList.add('on')});
+$('zoom').addEventListener('click',()=>$('zoom').classList.remove('on'));
 
-<div id="modal" class="modal">
-  <div class="modal-card">
-    <button id="closeModal" class="close">×</button>
-    <div id="modalContent"></div>
-  </div>
-</div>
+/* gantt */
+const F=[['1.0 Definición y localización','2026-12-01','2027-03-15',0],['2.0 Planificación, diseño y permisos','2027-01-15','2027-07-29',0],['3.0 Construcción','2027-07-30','2028-06-28',1],['4.0 Entrega formal de la obra','2028-06-29','2028-07-25',1],['5.0 Equipamiento y tecnología','2027-07-04','2028-08-02',2],['6.0 Puesta en marcha','2028-08-03','2028-09-01',2],['7.0 Inauguración','2028-03-11','2028-09-07',3],['8.0 Operación inicial','2028-09-03','2028-12-17',3]];
+const FC=[SKY,OR,'#7ad1a8',PINK],FN=['Fase 1 · entregables 1.0 y 2.0','Fase 2 · entregables 3.0 y 4.0','Fase 3 · entregables 5.0 y 6.0','Fase 4 · entregables 7.0 y 8.0'];
+const d=s=>{const[y,m,dd]=s.split('-');return new Date(y,m-1,dd).getTime()};
+const t0=d('2026-12-01'),t1=d('2028-12-31'),pc=t=>(t-t0)/(t1-t0)*100;
+const ticks=['2027-01-01','2027-07-01','2028-01-01','2028-07-01'].map(s=>`<span style="left:${pc(d(s))}%">${s.slice(0,4)}${s[5]==='0'&&s[6]==='7'?' jul':''}</span>`).join('');
+$('gantt').innerHTML=`<div class="r"><span></span><div class="ax">${ticks}</div></div>`+F.map(f=>`<div class="r"><span>${f[0]}</span><div class="t"><div class="b" style="left:${pc(d(f[1]))}%;width:${pc(d(f[2]))-pc(d(f[1]))}%;background:${FC[f[3]]}"></div></div></div>`).join('')+`<div class="r"><span>Apertura comercial</span><div class="t"><div class="b" style="left:calc(${pc(d('2028-09-03'))}% - 2px);width:4px;background:${WH}"></div></div></div>`;
+$('leg').innerHTML=FN.map((n,i)=>`<span><i style="background:${FC[i]}"></i>${n}</span>`).join('');
+const inst=[['MH','Uso de suelo, desfogue pluvial, licencia de construcción y patente'],['ESPH','Disponibilidad de agua y electricidad'],['SETENA','Viabilidad ambiental, formulario D1'],['CFIA','Registro de planos en el APC y bitácora'],['MS','Revisión de planos y permiso sanitario'],['Bomberos','Protección contra incendios'],['MOPT','Alineamiento Ruta 106'],['INS','Riesgos del trabajo y todo riesgo de construcción']];
+$('inst').innerHTML=inst.map(i=>`<span><b>${i[0]}</b> ${i[1]}</span>`).join('');
+$('inst').insertAdjacentHTML('afterend','<p class="src">MH: Municipalidad de Heredia · ESPH: Empresa de Servicios Públicos de Heredia · SETENA: Secretaría Técnica Nacional Ambiental · CFIA: Colegio Federado de Ingenieros y de Arquitectos · MS: Ministerio de Salud · MOPT: Ministerio de Obras Públicas y Transportes · INS: Instituto Nacional de Seguros</p>');
 
-<script src="app.js"></script>
+/* inversión */
+const inv=[['1.0 Definición y localización',686391],['2.0 Planificación, diseño y permisos',133514],['3.0 Construcción',1694606],['4.0 Entrega formal',4500],['5.0 Equipamiento y tecnología',179443],['6.0 Puesta en marcha',8900],['7.0 Inauguración',10290]];
+bars('inv',inv,1694606,money,'3.0 Construcción');
+$('invT').innerHTML=[['Subtotal EDT',2717645],['Contingencia',179428],['Capital de trabajo',111542],['Inversión base',3008615]].map((r,i)=>`<tr${i===3?' class="sel"':''}><td>${r[0]}</td><td class="n">${money(r[1])}</td></tr>`).join('');
+$('invT').insertAdjacentHTML('afterend','');
+document.querySelector('#inv').insertAdjacentHTML('beforeend','<p class="src">El entregable 1.0 incluye la compra del terreno ($650.000) y sus gastos de formalización.</p>');
+
+/* bancos */
+const bk=[['BCR (elegido)','9,50 %','Financia 100 %, 15 años, en dólares',1],['BAC','8,71 %','Financia solo el 80 %'],['Banco Popular','10,00 %','Financia 100 %'],['Grupo Mutual','10,20 %','Solo en colones, hasta ₡205 millones']];
+$('bank').innerHTML=bk.map(b=>`<tr${b[3]?' class="sel"':''}><td>${b[0]}</td><td class="n">${b[1]}</td><td>${b[2]}</td></tr>`).join('');
+
+/* gastos fijos */
+const gf=[['Personal y cargas sociales',9866],['Seguridad 24/7',2200],['Mantenimiento',1250],['Mercadeo',1200],['Impuestos y patente',1045],['Electricidad',924],['Limpieza',700],['Seguros',448],['Agua y telecom.',400],['Software, contabilidad y suministros',557]];
+bars('gf',gf,9866,money);
+$('gf').insertAdjacentHTML('beforeend','<p class="src">Total $18.590 al mes. Personal: administrador, atención y ventas, 3 operarios de logística y archivo, y soporte de tecnología parcial.</p>');
+
+/* flujo */
+const FE=[-3008614.96,260696.29,342475.51,428186.5,453374.72,463469.94,473791.95,484345.64,495136.02,465554.96,1924179.36];
+const dS=[0,211915.2,263758.74,318062.01,326013.56,334163.9,342518,351080.95,359857.97,368854.42,378075.78];
+const dT=[0,4084.08,4830.21,5611.09,6089.69,6241.93,6397.98,6557.93,6721.88,6889.92,7062.17];
+const npv=(f,r)=>f.reduce((s,v,i)=>s+v/(1+r)**i,0);
+const irr=f=>{let a=-0.5,b=0.5;if(npv(f,a)*npv(f,b)>0)return null;for(let i=0;i<100;i++){const m=(a+b)/2;npv(f,a)*npv(f,m)<=0?b=m:a=m}return(a+b)/2};
+
+if(window.Chart){
+Chart.defaults.color=MUT;Chart.defaults.font.family='"Hanken Grotesk",system-ui,sans-serif';Chart.defaults.font.size=13;Chart.defaults.borderColor=LINE;Chart.defaults.maintainAspectRatio=false;
+const pct={plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.x+' %'}}},indexAxis:'y',scales:{x:{max:40,ticks:{callback:v=>v+' %'}},y:{grid:{display:false},ticks:{color:WH}}}};
+const hb=(id,l,v,c)=>new Chart($(id),{type:'bar',data:{labels:l,datasets:[{data:v,backgroundColor:c||v.map((x,i)=>i===0?OR:SKY),borderRadius:5}]},options:pct});
+hb('cPerfil',['Comercios y pymes','Emprendedores','Empresas medianas','Profesionales','Particulares'],[36,34,15,8,7]);
+hb('cServ',['Despacho','Custodia documental','Minibodega empresarial','Ofibodega','Bodega particular'],[29,22,21,21,7]);
+hb('cTam',['10 a 20 m²','4 a 9 m²','21 a 40 m²','1 a 3 m²'],[37,33,28,2]);
+new Chart($('cCont'),{type:'doughnut',data:{labels:['Sí','Tal vez','No'],datasets:[{data:[35,37,28],backgroundColor:[OR,SKY,'#4b6788'],borderWidth:0}]},options:{cutout:'62%',plugins:{legend:{position:'right',labels:{color:WH}},tooltip:{callbacks:{label:c=>c.label+': '+c.parsed+' %'}}}}});
+const ob=[['Instalaciones',527226],['Estructura de acero y entrepiso',485491],['Cimentación y contrapiso',166768],['Cubierta y cerramientos',161760],['Divisiones de minibodegas',113406],['Acabados',107011],['Obras exteriores',98042],['Obras preliminares',36975],['Movimiento de tierras',31562]];
+new Chart($('cObra'),{type:'bar',data:{labels:ob.map(o=>o[0]),datasets:[{data:ob.map(o=>o[1]),backgroundColor:ob.map((o,i)=>i<2?OR:SKY),borderRadius:5}]},options:{indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>money(c.parsed.x)}}},scales:{x:{ticks:{callback:v=>'$'+v/1000+' mil'}},y:{grid:{display:false},ticks:{color:WH}}}}});
+const Y5=['Año 1','Año 2','Año 3','Año 4','Año 5'];
+new Chart($('cOp'),{data:{labels:Y5,datasets:[{type:'bar',label:'Ingresos',data:[878832,1074774,1279964,1337446,1370883],backgroundColor:SKY,borderRadius:5},{type:'bar',label:'Utilidad de operación',data:[350369,467196,589640,625624,640045],backgroundColor:OR,borderRadius:5},{type:'line',label:'Cuota del préstamo',data:[403368,403368,403368,403368,403368],borderColor:PINK,borderWidth:3,pointRadius:0,borderDash:[6,5]}]},options:{plugins:{legend:{labels:{color:WH}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+money(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>'$'+v/1000+' mil'}},x:{grid:{display:false}}}}});
+let ac=0;const acc=FE.map(v=>ac+=v);
+new Chart($('cFl'),{data:{labels:FE.map((_,i)=>'Año '+i),datasets:[{type:'bar',label:'Flujo económico',data:FE,backgroundColor:FE.map(v=>v<0?PINK:SKY),borderRadius:4},{type:'line',label:'Acumulado',data:acc,borderColor:OR,borderWidth:3,pointRadius:3,pointBackgroundColor:OR}]},options:{plugins:{legend:{labels:{color:WH}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+money(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>'$'+(v/1e6).toFixed(1)+' M'}},x:{grid:{display:false}}}}});
+const rates=[];for(let r=6;r<=14.01;r+=0.5)rates.push(+r.toFixed(1));
+new Chart($('cTir'),{type:'line',data:{labels:rates.map(r=>r.toString().replace('.',',')+' %'),datasets:[{data:rates.map(r=>npv(FE,r/100)),borderColor:SKY,borderWidth:3,pointRadius:rates.map(r=>r===9.5?7:2),pointBackgroundColor:rates.map(r=>r===9.5?OR:SKY),segment:{borderColor:c=>c.p1.parsed.y<0?PINK:SKY}}]},options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'VAN '+money(c.parsed.y)}}},scales:{y:{grid:{color:c=>c.tick.value===0?WH:LINE},ticks:{callback:v=>'$'+v/1000+' mil'}},x:{grid:{display:false},title:{display:true,text:'Tasa de descuento'}}}}});
+}
+
+/* escenarios */
+const sc=()=>{const s=+$('sS').value/100,t=+$('sT').value;$('oS').textContent=Math.round(s*100)+' %';$('oT').textContent='$'+t.toString().replace('.',',');
+const f=FE.map((v,i)=>v+(s-1)*dS[i]+(t-19)*dT[i]);const v=npv(f,0.095),r=irr(f);
+$('rV').textContent=(v<0?'−':'')+money(Math.abs(v));$('rV').style.color=v<0?PINK:OR;$('rT').textContent=r===null?'—':(r*100).toFixed(2).replace('.',',')+' %';$('rT').style.color=r!==null&&r>0.095?WH:PINK};
+$('sS').addEventListener('input',sc);$('sT').addEventListener('input',sc);$('rb').addEventListener('click',()=>{$('sS').value=100;$('sT').value=19;sc()});sc();
+
+/* navegación y cronómetro */
+const secs=[...document.querySelectorAll('section[data-min]')];
+const names={inicio:'Inicio',concepto:'Concepto',mercado:'Mercado',terreno:'Terreno',diseno:'Diseño',tramites:'Cronograma',inversion:'Inversión',financiamiento:'Financiamiento',operacion:'Operación',evaluacion:'Evaluación',cierre:'Conclusión'};
+$('nav').innerHTML=secs.map(s=>`<a href="#${s.id}" data-id="${s.id}">${names[s.id]}<small>${s.dataset.min}′</small></a>`).join('');
+const navObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===e.target.id));const a=document.querySelector(`#nav a[data-id="${e.target.id}"]`);a&&a.scrollIntoView({block:'nearest',inline:'nearest'})}})},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>navObs.observe(s));
+const cur=()=>{const y=scrollY+innerHeight*.45;let i=0;secs.forEach((s,j)=>{if(s.offsetTop<=y)i=j});return i};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();secs[Math.min(cur()+1,secs.length-1)].scrollIntoView()}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();secs[Math.max(cur()-1,0)].scrollIntoView()}});
+const plan=[];let acm=0;secs.forEach(s=>{acm+=+s.dataset.min;plan.push([names[s.id],acm])});
+let left=1800,run=null;
+const draw=()=>{const m=Math.floor(Math.abs(left)/60),s=Math.abs(left)%60;$('clk').textContent=(left<0?'+':'')+m+':'+String(s).padStart(2,'0');$('clk').classList.toggle('late',left<0);
+const used=(1800-left)/60;const p=plan.find(p=>used<p[1])||plan[plan.length-1];$('tip').textContent=run||left<1800?'Según el guion debería estar en: '+p[0]:'Guion de 30 min · flechas ← → para pasar de sección'};
+$('go').addEventListener('click',()=>{if(run){clearInterval(run);run=null;$('go').textContent='Seguir'}else{run=setInterval(()=>{left--;draw()},1000);$('go').textContent='Pausa'}});
+$('rs').addEventListener('click',()=>{clearInterval(run);run=null;left=1800;$('go').textContent='Iniciar';draw()});
+draw();
+}
+</script>
 </body>
 </html>

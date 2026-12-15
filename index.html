@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BOXSPACE anteproyecto</title>
-<meta name="claude:search" content="Sitio de presentación del anteproyecto BOXSPACE, un centro de minibodegas, ofibodegas, custodia documental y servicios empresariales. Se recorre por secciones con un cronómetro de 30 minutos, láminas del diseño, fotos del lote y tableros de inversión, financiamiento, operación, VAN, TIR y ROI. Parecido a una presentación de proyecto en una sola página.">
+<meta name="claude:search" content="Sitio de presentación del anteproyecto BOXSPACE, un centro de minibodegas, ofibodegas, custodia documental y servicios empresariales. Se recorre por secciones con un cronómetro de 30 minutos, láminas del diseño, fotos del lote y tableros de inversión, financiamiento, operación, VAN, TIR y ROI. Incluye una ventana que explica en lenguaje sencillo cómo se calculan el VAN, la TIR y el ROI. Parecido a una presentación de proyecto en una sola página.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -272,11 +272,12 @@ input[type=range]{width:100%;accent-color:var(--or);height:32px}
   <div class="k">Evaluación financiera a 10 años · <b>4 min</b></div>
   <h2>El proyecto es rentable: VAN positivo y TIR mayor que la tasa del crédito</h2>
   <div class="g3">
-   <div class="card"><div class="big o">$204.138</div><div class="lbl">VAN a 10 años, descontado a 9,5 % (tasa del crédito)</div></div>
-   <div class="card"><div class="big">10,70 %</div><div class="lbl">TIR a 10 años: la tasa que hace el VAN igual a cero</div></div>
-   <div class="card"><div class="big">92,5 %</div><div class="lbl">ROI a 10 años: ganancia neta sobre la inversión</div></div>
-   <div class="card"><div class="big">Año 8</div><div class="lbl">Recuperación de la inversión (7,2 años)</div></div>
+   <div class="card"><div class="big o">$204.138</div><div class="lbl">VAN a 10 años, descontado a 9,5 % (tasa del crédito)</div><button class="mini" data-go="xVAN">¿Cómo se saca?</button></div>
+   <div class="card"><div class="big">10,70 %</div><div class="lbl">TIR a 10 años: la tasa que hace el VAN igual a cero</div><button class="mini" data-go="xTIR">¿Cómo se saca?</button></div>
+   <div class="card"><div class="big">92,5 %</div><div class="lbl">ROI a 10 años: ganancia neta sobre la inversión</div><button class="mini" data-go="xROI">¿Cómo se saca?</button></div>
+   <div class="card"><div class="big">Año 8</div><div class="lbl">Recuperación de la inversión (7,2 años)</div><button class="mini" data-go="xREC">¿Cómo se saca?</button></div>
   </div>
+  <button class="exp" data-go="xHIS">Explicación sencilla: cómo se calculan el VAN, la TIR y el ROI</button>
   <div class="g2" style="margin-top:24px">
    <div class="card"><h3>Flujo económico y acumulado</h3><div class="ch" style="height:340px"><canvas id="cFl"></canvas></div><p class="src">El año 10 incluye el valor residual de los activos. Año 0: inversión base de $3.008.615.</p></div>
    <div class="card"><h3>VAN según la tasa de descuento</h3><div class="ch" style="height:340px"><canvas id="cTir"></canvas></div><p class="src">La curva cruza cero en 10,70 %: esa es la TIR.</p></div>
@@ -318,6 +319,88 @@ input[type=range]{width:100%;accent-color:var(--or);height:32px}
   <div class="docs"><a style="background:#fff" href="docs/BOXSPACE_Anteproyecto.pdf" target="_blank" rel="noopener">Abrir trabajo escrito (PDF)</a><a class="s" style="background:#1b1206;color:#fff;border:0" href="docs/BOXSPACE_Excel.xlsx" target="_blank" rel="noopener">Descargar libro de cálculo (Excel)</a></div>
  </div>
 </section>
+
+<style>
+button.mini{margin-top:12px;background:transparent;border:1px solid var(--line);color:var(--sky);min-height:40px}
+button.exp{margin-top:18px;background:var(--or);color:#1b1206;border:0;font-weight:600;min-height:48px;padding:0 20px;font-size:16px}
+#mx{position:fixed;inset:0;z-index:60;background:#000b;display:none;padding:max(2vw,10px)}
+#mx.on{display:flex}
+#mx .box{margin:auto;width:min(980px,100%);max-height:94vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,34px)}
+#mx .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:calc(-1*clamp(18px,3vw,34px)) calc(-1*clamp(18px,3vw,34px)) 6px;padding:clamp(14px,2.4vw,24px) clamp(18px,3vw,34px);position:sticky;top:calc(-1*clamp(18px,3vw,34px));background:var(--bg);z-index:1;border-bottom:1px solid var(--line)}
+#mx h2{font-size:clamp(26px,3.4vw,36px);margin:0}
+#mx h3{font-size:22px;margin:0 0 4px;color:var(--or)}
+#mx .q{color:var(--sky);font-size:15px;margin-bottom:10px}
+#mx .blk{background:var(--card);border-radius:12px;padding:18px 20px;margin-top:16px;scroll-margin-top:96px}
+#mx .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:700px){#mx .row{grid-template-columns:1fr}}
+#mx .t{font-size:14px;color:var(--mut);margin:10px 0 2px}
+#mx .say{border-left:4px solid var(--or);padding:8px 14px;background:var(--bg2);border-radius:0 8px 8px 0;color:var(--ink);margin-top:8px}
+#mx .calc{font-variant-numeric:tabular-nums;background:#0a1d34;border-radius:8px;padding:10px 14px;color:var(--ink);margin:6px 0}
+#mx ol{margin:6px 0 0;padding-left:22px}#mx li{margin:6px 0}
+#mx .res{font-size:30px;font-weight:800;color:var(--ink)}
+</style>
+<div id="mx" role="dialog" aria-modal="true" aria-labelledby="mxT">
+ <div class="box">
+  <div class="top"><h2 id="mxT">Cómo se calculan el VAN, la TIR y el ROI</h2><button id="mxC">Cerrar ✕</button></div>
+  <div class="blk" id="xHIS">
+   <h3>La historia del negocio</h3>
+   <ol>
+    <li><b>Invierto.</b> Para arrancar BOXSPACE necesito <b>$3.008.615</b>: terreno, edificio, equipos y trámites. Es el año 0 y lo paga el préstamo del BCR.</li>
+    <li><b>Cada año vendo y gasto.</b> En el año 1 vendo <b>$878.832</b> (bodegas, custodia y servicios) y gasto <b>$528.463</b> (salarios, luz, seguridad, mantenimiento y demás).</li>
+    <li><b>Me queda la utilidad.</b> $878.832 − $528.463 = <b>$350.369</b>. Le resto el impuesto y me quedan <b>$260.696</b> limpios: ese es el flujo del año 1.</li>
+    <li><b>Repito la cuenta 10 años.</b> Y me pregunto: ¿lo que gano en 10 años alcanza para pagar lo que invertí?</li>
+   </ol>
+   <div class="row" style="margin-top:12px">
+    <div class="say"><b>VAN:</b> cuánto me sobra.</div>
+    <div class="say"><b>TIR:</b> cuánto rinde mi plata por año.</div>
+    <div class="say"><b>ROI:</b> cuánto gano por cada dólar que puse.</div>
+    <div class="say"><b>Recuperación:</b> en qué año ya devolví todo.</div>
+   </div>
+  </div>
+  <div class="blk" id="xVAN">
+   <h3>VAN · Valor Actual Neto</h3>
+   <div class="q">¿Cuánto me sobra, en dinero de hoy?</div>
+   <p>Un dólar de hoy vale más que uno dentro de 10 años, porque el banco me cobra 9,5 % al año. Por eso cada flujo se trae a valor de hoy antes de sumarlo.</p>
+   <div class="t">Cómo se saca</div>
+   <div class="calc">Flujo de cada año ÷ 1,095<sup>año</sup> → se suman los 10 años → se resta la inversión</div>
+   <div class="calc">Ejemplo año 1: $260.696 ÷ 1,095 = $238.079 en dinero de hoy</div>
+   <div class="row"><div><div class="t">Resultado</div><div class="res">$204.138</div></div><div><div class="t">Regla</div><p style="margin:4px 0">Positivo = el proyecto conviene. Negativo = no conviene.</p></div></div>
+   <div class="say">“Después de devolver toda la inversión y pagarle al banco su 9,5 %, el proyecto todavía deja $204.138 en dinero de hoy.”</div>
+  </div>
+  <div class="blk" id="xTIR">
+   <h3>TIR · Tasa Interna de Retorno</h3>
+   <div class="q">¿Cuánto rinde mi plata cada año?</div>
+   <p>Es la tasa con la que el VAN da exactamente cero. Se prueban tasas hasta encontrar dónde el VAN pasa de positivo a negativo.</p>
+   <div class="t">Cómo se saca</div>
+   <div class="calc">Con 10 %: VAN = +$116.830 &nbsp;·&nbsp; con 11 %: VAN = −$47.894 → la TIR está entre las dos</div>
+   <div class="row"><div><div class="t">Resultado</div><div class="res">10,70 % al año</div></div><div><div class="t">Regla</div><p style="margin:4px 0">Si la TIR es mayor que lo que cobra el banco (9,5 %), el proyecto conviene.</p></div></div>
+   <div class="say">“Mi plata rinde 10,70 % al año y el banco me cobra 9,5 %: gano más de lo que me cuesta el dinero.”</div>
+  </div>
+  <div class="blk" id="xROI">
+   <h3>ROI · Retorno sobre la inversión</h3>
+   <div class="q">¿Cuánto gano por cada dólar que puse?</div>
+   <div class="t">Cómo se saca</div>
+   <div class="calc">(Lo que gané en 10 años − lo que invertí) ÷ lo que invertí</div>
+   <div class="calc">($5.791.211 − $3.008.615) ÷ $3.008.615 = $2.782.596 ÷ $3.008.615 = 92,5 %</div>
+   <div class="row"><div><div class="t">Resultado</div><div class="res">92,5 %</div></div><div><div class="t">Diferencia con el VAN</div><p style="margin:4px 0">El ROI suma los dólares tal cual; el VAN los pasa primero a dinero de hoy.</p></div></div>
+   <div class="say">“Por cada dólar que invertí, lo recupero y gano 92 centavos más en 10 años.”</div>
+  </div>
+  <div class="blk" id="xREC">
+   <h3>Recuperación de la inversión</h3>
+   <div class="q">¿En qué año ya devolví todo?</div>
+   <div class="t">Cómo se saca</div>
+   <div class="calc">Sumo los flujos año tras año: al cierre del año 7 todavía faltan $102.274; en el año 8 entran $495.136 → ya alcanza</div>
+   <div class="calc">7 + $102.274 ÷ $495.136 = 7,2 años</div>
+   <div class="say">“La inversión se recupera en el año 8, dentro de los 10 años evaluados.”</div>
+  </div>
+  <div class="blk" id="xPRE">
+   <h3>Si la profesora pregunta…</h3>
+   <p><b>¿Por qué 9,5 %?</b> Es la tasa del crédito del BCR (Prime 7 % + 2,5). Como todo se financia con ese crédito, el proyecto tiene que rendir más que eso.</p>
+   <p><b>¿Por qué 10 años si el crédito es a 15?</b> Los 10 años son el horizonte de evaluación del curso. El VAN, la TIR y el ROI se calculan con lo que genera el negocio, sin el préstamo, así que el plazo del crédito no los cambia. Las cuotas de los años 11 a 15 se pagan con la operación.</p>
+   <p style="margin-bottom:0"><b>¿Por qué el año 10 es tan alto?</b> Al cerrar la evaluación el edificio todavía vale el 75 % de lo que costó (solo se han usado 10 de sus 40 años de vida) y se recupera el capital de trabajo. Ese valor se suma en el año 10.</p>
+  </div>
+ </div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
@@ -408,6 +491,14 @@ const f=FE.map((v,i)=>v+(s-1)*dS[i]+(t-19)*dT[i]);const v=npv(f,0.095),r=irr(f);
 $('rV').textContent=(v<0?'−':'')+money(Math.abs(v));$('rV').style.color=v<0?PINK:OR;$('rT').textContent=r===null?'—':(r*100).toFixed(2).replace('.',',')+' %';$('rT').style.color=r!==null&&r>0.095?WH:PINK};
 $('sS').addEventListener('input',sc);$('sT').addEventListener('input',sc);$('rb').addEventListener('click',()=>{$('sS').value=100;$('sT').value=19;sc()});sc();
 
+/* ventana de explicación */
+let lastB=null;
+const openX=(id,b)=>{lastB=b;$('mx').classList.add('on');document.body.style.overflow='hidden';const el=$(id);el&&el.scrollIntoView({block:'start'});$('mxC').focus({preventScroll:true})};
+const closeX=()=>{$('mx').classList.remove('on');document.body.style.overflow='';lastB&&lastB.focus()};
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>openX(b.dataset.go,b)));
+$('mxC').addEventListener('click',closeX);
+$('mx').addEventListener('click',e=>{if(e.target.id==='mx')closeX()});
+
 /* navegación y cronómetro */
 const secs=[...document.querySelectorAll('section[data-min]')];
 const names={inicio:'Inicio',concepto:'Concepto',mercado:'Mercado',terreno:'Terreno',diseno:'Diseño',tramites:'Cronograma',inversion:'Inversión',financiamiento:'Financiamiento',operacion:'Operación',evaluacion:'Evaluación',cierre:'Conclusión'};
@@ -415,7 +506,7 @@ $('nav').innerHTML=secs.map(s=>`<a href="#${s.id}" data-id="${s.id}">${names[s.i
 const navObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===e.target.id));const a=document.querySelector(`#nav a[data-id="${e.target.id}"]`);a&&a.scrollIntoView({block:'nearest',inline:'nearest'})}})},{rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(s=>navObs.observe(s));
 const cur=()=>{const y=scrollY+innerHeight*.45;let i=0;secs.forEach((s,j)=>{if(s.offsetTop<=y)i=j});return i};
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();secs[Math.min(cur()+1,secs.length-1)].scrollIntoView()}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();secs[Math.max(cur()-1,0)].scrollIntoView()}});
+addEventListener('keydown',e=>{if($('mx').classList.contains('on')){if(e.key==='Escape')closeX();return}if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();secs[Math.min(cur()+1,secs.length-1)].scrollIntoView()}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();secs[Math.max(cur()-1,0)].scrollIntoView()}});
 const plan=[];let acm=0;secs.forEach(s=>{acm+=+s.dataset.min;plan.push([names[s.id],acm])});
 let left=1800,run=null;
 const draw=()=>{const m=Math.floor(Math.abs(left)/60),s=Math.abs(left)%60;$('clk').textContent=(left<0?'+':'')+m+':'+String(s).padStart(2,'0');$('clk').classList.toggle('late',left<0);
